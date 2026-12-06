@@ -1,6 +1,8 @@
 # Can OOD Scores Predict When Test-Time Adaptation Helps?
 ### A case study on thyroid nodule segmentation (TinyUSFM, TN3K → DDTI)
 
+[Kaggle](https://www.kaggle.com/code/atenazare/ood-scores-tta)
+
 In my [previous study](https://github.com/atenazr/tta-ultrasound-study), I tested several test-time adaptation (TTA)
 methods on an ultrasound foundation model. On average, they changed the Dice very little. But every method helped
 some images and hurt others, so the gains and losses cancelled out.
