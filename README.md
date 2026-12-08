@@ -1,6 +1,8 @@
 # Can OOD Scores Predict When Test-Time Adaptation Helps?
 ### A case study on thyroid nodule segmentation (TinyUSFM, TN3K → DDTI)
 
+[Kaggle](https://www.kaggle.com/code/atenazare/ood-scores-tta)
+
 In my [previous study](https://github.com/atenazr/tta-ultrasound-study), I tested several test-time adaptation (TTA)
 methods on an ultrasound foundation model. On average, they changed the Dice very little. But every method helped
 some images and hurt others, so the gains and losses cancelled out.
@@ -59,7 +61,7 @@ one pair of datasets, so it is a first observation.
 The difference is largest with MaRS on block 0. The entropy is almost the same, so the model is about as sure
 on DDTI as on TN3K.
 
-![Score histograms](results/figures/fig_8_3_score_histograms.png)
+![Score histograms](results/fig_8_3_score_histograms.png)
 
 **Scores vs. gains.** Spearman correlation (**bold** = below the strict p-value limit):
 
@@ -73,20 +75,7 @@ on DDTI as on TN3K.
 Mean gain in three groups of DDTI images, sorted by their MaRS (block 0) score
 (low = most like TN3K, high = most different):
 
-| Method | Low | Middle | High |
-|---|---|---|---|
-| BN-Adapt v2 | −0.003 | +0.002 | +0.006 |
-| TENT + source-prior | 0.000 | +0.004 | +0.010 |
-| Mean-Teacher v1 | +0.017 | +0.002 | −0.005 |
-| ActMAD (location) | −0.080 | −0.033 | +0.018 |
-
-![Scores vs. Dice gains](results/figures/fig_9_scatter_scores_vs_gains.png)
-![Most TN3K-like and most different DDTI images (MaRS, block 0)](results/figures/fig_8_4_images_MaRS_block0.png)
-
-**Quick checks** (done on the saved CSV files, not in the notebook):
-- The score is not related to the order of the images in the test stream (ρ = −0.02).
-- Without the 47 images the model almost completely missed (Dice below 0.1), the results are about the same.
-- Resampling the images 1,000 times, ρ stays between about 0.17 and 0.35 for the three methods.
+![Most TN3K-like and most different DDTI images (MaRS, block 0)](results/fig_8_4_images_MaRS_block0.png)
 
 ## Possible findings
 1. The difference between TN3K and DDTI seems to be mostly in how the images look: it is clearest in the first block,
@@ -96,22 +85,13 @@ Mean gain in three groups of DDTI images, sorted by their MaRS (block 0) score
 3. Mean-Teacher showed the opposite trend, but it was weak. The entropy showed no clear relation.
 
 ## Limitations
-- One model, one training and one test dataset, and one run.
+- One model, one training and one test dataset.
 - The correlations are moderate (about 0.25), so the score explains only a part of the gain.
 - The images that look most different also have a lower Dice without adaptation, so part of the effect may come
   from having more room to improve.
 
-## How to run
-Open `part1-ood-tta-simple.ipynb` on Kaggle (GPU T4, Internet ON), add TN3K and DDTI as inputs, check the paths in
-Section 2 and run all cells. The notebook downloads my fine-tuned model from the previous study, so nothing is trained
-again. It saves the Dice, gains and scores of every image as CSV files, and all figures as PNG and PDF.
-The datasets are not included here; please download them from their original sources.
-
 ## References
 - F. Di Salvo, S. Doerrich, C. Ledig, *MaRS: Robust Out-of-Distribution Detection via Mahalanobis Residual Scoring*, MICCAI 2026, arXiv:2606.22649.
-- Y. Sun, Y. Ming, X. Zhu, Y. Li, *Out-of-Distribution Detection with Deep Nearest Neighbors*, ICML 2022.
 - C. Ma et al., *TinyUSFM: Towards Compact and Efficient Ultrasound Foundation Models*, arXiv:2510.19239, 2025.
 - H. Gong et al., *Thyroid region prior guided attention for ultrasound segmentation of thyroid nodules*, Computers in Biology and Medicine, 2023 (TN3K).
 - L. Pedraza et al., *An open access thyroid ultrasound image database*, Proc. SPIE 9287, 2015 (DDTI).
-
-The TTA methods are described (with references) in my [previous study](https://github.com/atenazr/tta-ultrasound-study).
